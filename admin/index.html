@@ -1,16 +1,365 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COOL YUMM | Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COOL YUMM | Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    color: #d6ad55;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+select {
+    background: #191919;
+    color: #d6ad55;
+    border: 1px solid #8c6b2c;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+main {
+    width: 86%;
+    max-width: 1100px;
+    margin: 65px auto;
+}
+
+.welcome {
+    margin-bottom: 45px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 span {
+    color: #d6ad55;
+}
+
+.welcome p {
+    color: #999;
+    font-size: 15px;
+}
+
+.section-title {
+    color: #d6ad55;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 27px 22px;
+    min-height: 170px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #b89142;
+    transform: translateY(-4px);
+}
+
+.icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 20px;
+    color: #d6ad55;
+}
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    padding: 30px 15px;
+    border-top: 1px solid #222;
+    font-size: 12px;
+    margin-top: 70px;
+}
+
+@media (max-width: 750px) {
+    main {
+        width: 90%;
+        margin: 45px auto;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .card {
+        padding: 20px 15px;
+        min-height: 165px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 430px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>COOL YUMM</h1>
-    <h2>Admin Dashboard</h2>
+<header>
+    <div class="logo">COOL YUMM</div>
 
-    <p>Welcome to the restaurant management panel.</p>
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+    </select>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h1 id="welcome">
+            Welcome to <span>Dashboard</span>
+        </h1>
+        <p id="description">
+            Manage your restaurant from one place.
+        </p>
+    </section>
+
+    <h2 class="section-title" id="management">
+        Restaurant Management
+    </h2>
+
+    <section class="grid">
+
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18M9 21V9"/>
+                    <path d="M13 13h4M13 17h4"/>
+                </svg>
+            </div>
+            <h3 id="products">Products</h3>
+            <p id="productsDesc">Add, edit and delete products.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 3v5M21 12h-5"/>
+                </svg>
+            </div>
+            <h3 id="categories">Categories</h3>
+            <p id="categoriesDesc">Manage product categories.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                    <path d="M7 2 5 4M17 2l2 2"/>
+                </svg>
+            </div>
+            <h3 id="hours">Opening Hours</h3>
+            <p id="hoursDesc">Manage opening and closing times.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    <path d="M19 8h3M20.5 6.5v3"/>
+                </svg>
+            </div>
+            <h3 id="information">Store Information</h3>
+            <p id="informationDesc">Edit your logo and restaurant details.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.7-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 2z"/>
+                </svg>
+            </div>
+            <h3 id="settings">Settings</h3>
+            <p id="settingsDesc">Manage dashboard settings.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="m21 15-5-5L5 21"/>
+                </svg>
+            </div>
+            <h3 id="gallery">Gallery</h3>
+            <p id="galleryDesc">Manage restaurant images.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="footer">
+    COOL YUMM © 2026
+</footer>
+
+<script>
+const translations = {
+    en: {
+        welcome: 'Welcome to <span>Dashboard</span>',
+        description: 'Manage your restaurant from one place.',
+        management: 'Restaurant Management',
+        products: 'Products',
+        productsDesc: 'Add, edit and delete products.',
+        categories: 'Categories',
+        categoriesDesc: 'Manage product categories.',
+        hours: 'Opening Hours',
+        hoursDesc: 'Manage opening and closing times.',
+        information: 'Store Information',
+        informationDesc: 'Edit your logo and restaurant details.',
+        settings: 'Settings',
+        settingsDesc: 'Manage dashboard settings.',
+        gallery: 'Gallery',
+        galleryDesc: 'Manage restaurant images.'
+    },
+
+    fr: {
+        welcome: 'Bienvenue au <span>tableau de bord</span>',
+        description: 'Gérez votre restaurant depuis un seul endroit.',
+        management: 'Gestion du restaurant',
+        products: 'Produits',
+        productsDesc: 'Ajouter, modifier et supprimer des produits.',
+        categories: 'Catégories',
+        categoriesDesc: 'Gérer les catégories de produits.',
+        hours: "Heures d'ouverture",
+        hoursDesc: "Gérer les heures d'ouverture et de fermeture.",
+        information: 'Informations du restaurant',
+        informationDesc: 'Modifier le logo et les informations.',
+        settings: 'Paramètres',
+        settingsDesc: 'Gérer les paramètres du tableau de bord.',
+        gallery: 'Galerie',
+        galleryDesc: 'Gérer les images du restaurant.'
+    },
+
+    ar: {
+        welcome: 'مرحباً بك في <span>لوحة التحكم</span>',
+        description: 'أدِر مطعمك من مكان واحد.',
+        management: 'إدارة المطعم',
+        products: 'المنتجات',
+        productsDesc: 'إضافة المنتجات وتعديلها وحذفها.',
+        categories: 'التصنيفات',
+        categoriesDesc: 'إدارة تصنيفات المنتجات.',
+        hours: 'أوقات العمل',
+        hoursDesc: 'تعديل أوقات الفتح والإغلاق.',
+        information: 'معلومات المطعم',
+        informationDesc: 'تعديل الشعار ومعلومات المطعم.',
+        settings: 'الإعدادات',
+        settingsDesc: 'إدارة إعدادات لوحة التحكم.',
+        gallery: 'معرض الصور',
+        galleryDesc: 'إدارة صور المطعم.'
+    }
+};
+
+function changeLanguage() {
+    const lang = document.getElementById('language').value;
+    const words = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    for (const key in words) {
+        document.getElementById(key).innerHTML = words[key];
+    }
+
+    try {
+        localStorage.setItem('coolYummLanguage', lang);
+    } catch (error) {}
+}
+
+try {
+    const savedLanguage = localStorage.getItem('coolYummLanguage') || 'en';
+    document.getElementById('language').value = savedLanguage;
+    changeLanguage();
+} catch (error) {
+    changeLanguage();
+}
+</script>
 
 </body>
 </html>
+

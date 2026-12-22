@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Yumm Traiteur — Saveurs d'Asie & Délices d'Algérie | Livraison à Alger</title>
+<!-- v4: hero banner without ramens menu, free-text order field, absolute image URLs, opening hours row -->
+<meta name="description" content="Cool Yumm Traiteur : sushis, ramens, woks, nems et plats traditionnels, préparés avec soin et livrés à domicile à Alger. Commandez au 0770 77 23 41 ou sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e0d0c;
+    --ink-2:#171513;
+    --ink-3:#211e1a;
+    --gold:#c9a45c;
+    --gold-soft:#e2c98f;
+    --blush:#e8b4b8;
+    --cream:#f6f1e7;
+    --muted:#a79f92;
+    --line:rgba(201,164,92,.28);
+    --wa:#25d366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Jost',system-ui,sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);font-weight:500;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .35s ease,border-color .35s ease,padding .35s ease;
+    border-bottom:1px solid transparent;
+    padding:22px 0;
+  }
+  header.scrolled{
+    background:rgba(14,13,12,.92);
+    backdrop-filter:blur(14px);
+    border-bottom-color:var(--line);
+    padding:12px 0;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;color:var(--gold);
+    font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;
+    letter-spacing:-.02em;
+  }
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.02em;line-height:1}
+  .brand-name small{display:block;font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-top:4px}
+  .nav-links{display:flex;gap:34px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+  .nav-links a{color:var(--cream);opacity:.82;transition:opacity .2s,color .2s;position:relative;padding-bottom:4px}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+  .nav-links a:hover{opacity:1;color:var(--gold-soft)}
+  .nav-links a:hover::after{width:100%}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .lang-switch{display:flex;align-items:center;gap:2px;border:1px solid var(--line);padding:3px}
+  .lang-switch button{
+    background:none;border:0;color:var(--muted);cursor:pointer;
+    font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.1em;
+    padding:6px 10px;transition:background .2s,color .2s;
+  }
+  .lang-switch button:hover{color:var(--gold-soft)}
+  .lang-switch button.active{background:var(--gold);color:var(--ink);font-weight:500}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--gold);color:var(--gold-soft);
+    padding:11px 22px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+    transition:background .25s,color .25s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--ink)}
+  .burger{display:none;background:none;border:0;color:var(--cream);cursor:pointer;padding:6px}
+  .burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:5px 0;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:150px 0 90px;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 60% 70% at 78% 45%, rgba(201,164,92,.13), transparent 65%),
+      radial-gradient(ellipse 45% 50% at 8% 90%, rgba(232,180,184,.07), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
+  .hero-copy .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .hero-copy .eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(3rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.01em;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:400}
+  .hero p.lead{
+    font-size:1.08rem;color:#d8d0c2;max-width:480px;margin-bottom:38px;font-weight:300;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:46px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 32px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+    transition:transform .25s,background .25s,color .25s,border-color .25s;
+    cursor:pointer;font-family:'Jost',sans-serif;background:none;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink);border:1px solid var(--gold)}
+  .btn-gold:hover{background:var(--gold-soft);border-color:var(--gold-soft);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(246,241,231,.3);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#0c1f13;border:1px solid var(--wa)}
+  .btn-wa:hover{background:#4ee487;border-color:#4ee487;transform:translateY(-2px)}
+  .btn svg{flex:none}
+  .hero-meta{display:flex;gap:38px;flex-wrap:wrap;padding-top:30px;border-top:1px solid var(--line)}
+  .hero-meta div strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--gold-soft);line-height:1.1}
+  .hero-meta div span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .hero-frame{
+    position:relative;width:min(100%,470px);
+    padding:14px;border:1px solid var(--line);
+  }
+  .hero-frame::before{
+    content:"";position:absolute;inset:-18px -18px auto auto;width:120px;height:120px;
+    border-top:1px solid var(--gold);border-right:1px solid var(--gold);opacity:.55;
+  }
+  .hero-frame::after{
+    content:"";position:absolute;inset:auto auto -18px -18px;width:120px;height:120px;
+    border-bottom:1px solid var(--gold);border-left:1px solid var(--gold);opacity:.55;
+  }
+  .hero-frame img{width:100%;height:auto;object-fit:cover;filter:saturate(1.04) contrast(1.02)}
+  .hero-badge{
+    position:absolute;left:-34px;bottom:44px;
+    background:var(--ink-2);border:1px solid var(--line);
+    padding:16px 22px;display:flex;align-items:center;gap:14px;
+    box-shadow:0 24px 50px rgba(0,0,0,.5);
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.18)}
+  .hero-badge p{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);line-height:1.5}
+  .hero-badge p b{display:block;color:var(--gold-soft);font-weight:500}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--ink-2);overflow:hidden;padding:18px 0;
+  }
+  .marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 32s linear infinite}
+  .marquee-track span{
+    font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;
+    color:var(--gold-soft);white-space:nowrap;display:flex;align-items:center;gap:56px;
+  }
+  .marquee-track span::after{content:"✦";font-style:normal;font-size:.8rem;color:var(--gold);opacity:.7}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:110px 0;position:relative}
+  .sec-head{max-width:640px;margin-bottom:64px}
+  .sec-head .eyebrow{display:block;margin-bottom:18px}
+  .sec-head h2{
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.08;margin-bottom:18px;
+  }
+  .sec-head h2 em{font-style:italic;color:var(--gold-soft)}
+  .sec-head p{color:#c9c1b3;font-size:1.02rem;max-width:540px}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--ink-2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .about-visual{position:relative}
+  .about-visual img{width:100%;border:1px solid var(--line)}
+  .about-visual .stamp{
+    position:absolute;right:-26px;top:-26px;width:118px;height:118px;border-radius:50%;
+    background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;
+    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.95rem;line-height:1.15;
+    transform:rotate(8deg);box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .about-copy h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.1;margin-bottom:24px}
+  .about-copy h2 em{font-style:italic;color:var(--gold-soft)}
+  .about-copy p{color:#c9c1b3;margin-bottom:18px}
+  .about-points{list-style:none;margin-top:32px;display:grid;gap:16px}
+  .about-points li{display:flex;gap:14px;align-items:flex-start;font-size:.98rem;color:var(--cream)}
+  .about-points li::before{content:"◆";color:var(--gold);font-size:.6rem;margin-top:8px}
+  .about-points li b{font-weight:500;color:var(--gold-soft)}
+
+  /* ---------- MENU GALLERY ---------- */
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+  .menu-card{
+    position:relative;background:var(--ink-2);border:1px solid var(--line);
+    overflow:hidden;transition:transform .4s ease,border-color .4s ease;
+  }
+  .menu-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+  .menu-card.wide{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch}
+  .menu-card .img-wrap{overflow:hidden;background:#000}
+  .menu-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .menu-card:hover img{transform:scale(1.035)}
+  .menu-card .card-body{padding:30px 32px 34px}
+  .menu-card.wide .card-body{display:flex;flex-direction:column;justify-content:center;padding:44px 48px}
+  .menu-card .tag{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block}
+  .menu-card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.75rem;line-height:1.15;margin-bottom:10px}
+  .menu-card.wide h3{font-size:2.3rem}
+  .menu-card p{color:#b9b1a3;font-size:.94rem;line-height:1.65}
+  .menu-card .price{margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-soft);font-style:italic}
+
+  /* ---------- ORDER ---------- */
+  .order{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .order-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+  .order h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.08;margin-bottom:22px}
+  .order h2 em{font-style:italic;color:var(--gold-soft)}
+  .order p{color:#c9c1b3;margin-bottom:34px;max-width:500px}
+  .order-actions{display:flex;flex-wrap:wrap;gap:16px}
+  .contact-card{
+    border:1px solid var(--line);padding:40px;background:var(--ink);
+    position:relative;
+  }
+  .contact-card::before{content:"";position:absolute;top:0;left:0;width:60px;height:1px;background:var(--gold)}
+  .contact-card .eyebrow{display:block;margin-bottom:22px}
+  .contact-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(246,241,231,.08);font-size:.95rem}
+  .contact-row:last-child{border-bottom:0}
+  .contact-row span{color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .contact-row strong{font-weight:400;color:var(--cream);text-align:right}
+  .contact-row a:hover{color:var(--gold-soft)}
+
+  /* ---------- ORDER FORM ---------- */
+  .orderform{background:var(--ink)}
+  .oform{border:1px solid var(--line);padding:46px;background:var(--ink-2);position:relative}
+  .oform::before{content:"";position:absolute;top:0;left:0;width:70px;height:1px;background:var(--gold)}
+  .oform-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  .field > span, .oform legend{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .field input,.field select,.field textarea{
+    background:var(--ink);border:1px solid rgba(246,241,231,.14);color:var(--cream);
+    font-family:'Jost',sans-serif;font-size:.95rem;font-weight:300;padding:14px 16px;width:100%;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.12);
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field select option{background:var(--ink-2);color:var(--cream)}
+  .oform fieldset{border:0;margin-top:26px}
+  .oform fieldset > div{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px}
+  .chk{display:inline-flex;align-items:center;gap:10px;font-size:.95rem;color:var(--cream);cursor:pointer}
+  .chk input{appearance:none;width:18px;height:18px;border:1px solid var(--gold);background:transparent;cursor:pointer;display:grid;place-items:center;flex:none}
+  .chk input:checked::after{content:"";width:10px;height:10px;background:var(--gold)}
+  .oform-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+  .oform-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+  .form-note{font-size:.83rem;color:var(--muted);margin-top:18px;max-width:640px}
+  .form-hint{font-size:.88rem;color:var(--gold-soft);margin-top:14px;display:none}
+  .form-hint.show{display:block}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid var(--line)}
+  .foot-links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .foot-links a:hover{color:var(--gold-soft)}
+  .foot-bottom{padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RTL / ARABIC ---------- */
+  html[dir="rtl"] body{font-family:'Cairo',system-ui,sans-serif}
+  html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .brand-name,html[lang="ar"] .hero-meta div strong,
+  html[lang="ar"] .about-visual .stamp,html[lang="ar"] .menu-card h3,html[lang="ar"] .marquee-track span,
+  html[lang="ar"] .contact-row strong,html[lang="ar"] .btn{font-family:'Amiri',Georgia,serif}
+  html[dir="rtl"] .eyebrow,html[dir="rtl"] .btn,html[dir="rtl"] .nav-links,html[dir="rtl"] .tag,
+  html[dir="rtl"] .foot-links,html[dir="rtl"] .contact-row span,html[dir="rtl"] .hero-meta div span,
+  html[dir="rtl"] .brand-name small,html[dir="rtl"] .field > span,html[dir="rtl"] .oform legend,
+  html[dir="rtl"] .lang-switch button{letter-spacing:0;text-transform:none}
+  html[dir="rtl"] .hero-copy .eyebrow, html[dir="rtl"] .brand{flex-direction:row}
+  html[dir="rtl"] .contact-row strong{text-align:left}
+  html[dir="rtl"] .nav-links a::after{left:auto;right:0}
+  html[dir="rtl"] .hero-frame::before{inset:-18px auto auto -18px;border-right:0;border-left:1px solid var(--gold)}
+  html[dir="rtl"] .hero-frame::after{inset:auto -18px -18px auto;border-left:0;border-right:1px solid var(--gold)}
+  html[dir="rtl"] .oform::before{left:auto;right:0}
+  html[dir="rtl"] .contact-card::before{left:auto;right:0}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero-grid,.about-grid,.order-grid{grid-template-columns:1fr;gap:50px}
+    .hero{padding-top:130px}
+    .hero-visual{order:-1}
+    .hero-frame{width:min(100%,400px)}
+    .hero-badge{left:0;bottom:-18px}
+    .about-visual .stamp{right:10px;top:-20px;width:100px;height:100px;font-size:.82rem}
+    .menu-card.wide{grid-column:span 2;grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .burger{display:block}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);padding:26px 4vw;gap:20px;
+    }
+    .oform-grid,.oform-row{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    section{padding:80px 0}
+    .menu-grid{grid-template-columns:1fr}
+    .menu-card.wide{grid-column:span 1}
+    .menu-card.wide .card-body{padding:30px 28px 34px}
+    .hero-meta{gap:26px}
+    .contact-card{padding:28px}
+    .hero-badge{position:static;margin-top:18px;display:inline-flex}
+    .oform{padding:26px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Cool Yumm Traiteur">
+      <span class="brand-mark">CY</span>
+      <span class="brand-name">Cool Yumm<small data-i18n="brand.sub">Traiteur · Alger</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#maison" data-i18n="nav.about">La maison</a>
+      <a href="#carte" data-i18n="nav.carte">La carte</a>
+      <a href="#commander" data-i18n="nav.order">Commander</a>
+      <a href="#commander-en-ligne" data-i18n="nav.form">Commande en ligne</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+        <button type="button" data-lang="fr" class="active">FR</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ar">ع</button>
+      </div>
+      <a href="tel:+213770772341" class="nav-cta">☎ 0770 77 23 41</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Traiteur · Cuisine asiatique &amp; traditionnelle</span>
+      <h1 data-i18n="hero.title">Un voyage en Asie,<br><em>sans quitter</em> votre table.</h1>
+      <p class="lead" data-i18n="hero.lead">Sushis délicatement préparés, ramens réconfortants, woks généreux et nems croustillants — livrés à domicile à Alger, avec une touche d'élégance.</p>
+      <div class="hero-actions">
+        <a href="tel:+213770772341" class="btn btn-gold" data-i18n="hero.cta1">Commander maintenant</a>
+        <a href="#carte" class="btn btn-ghost" data-i18n="hero.cta2">Découvrir la carte</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong data-i18n="hero.m1t">Alger</strong><span data-i18n="hero.m1s">Livraison à domicile</span></div>
+        <div><strong data-i18n="hero.m2t">Asie &amp; Algérie</strong><span data-i18n="hero.m2s">Saveurs fusion</span></div>
+        <div><strong data-i18n="hero.m3t">Velvet World</strong><span data-i18n="hero.m3s">Partenaire officiel</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <img src="images/hero_banner.jpg" alt="Plateau Cool Yumm Traiteur : sushis, nems et ramens">
+      </div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <p><b data-i18n="hero.badgeT">Préparé à la commande</b><span data-i18n="hero.badgeS">Frais, généreux, savoureux</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span data-i18n="mq.1">Sushis</span><span data-i18n="mq.2">Ramens</span><span data-i18n="mq.3">Woks</span><span data-i18n="mq.4">Nems</span><span data-i18n="mq.5">Plats traditionnels</span><span data-i18n="mq.6">Luxury Boxes</span>
+    <span data-i18n="mq.1">Sushis</span><span data-i18n="mq.2">Ramens</span><span data-i18n="mq.3">Woks</span><span data-i18n="mq.4">Nems</span><span data-i18n="mq.5">Plats traditionnels</span><span data-i18n="mq.6">Luxury Boxes</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="maison">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <img src="images/brand_poster.jpg" alt="Affiche Cool Yumm Traiteur : saveurs d'Asie et délices d'Algérie">
+      <div class="stamp" data-i18n="about.stamp">Fait<br>avec<br>passion</div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow" data-i18n="about.eyebrow">La maison Cool Yumm</span>
+      <h2 data-i18n="about.h2">Saveurs d'Asie,<br><em>délices d'Algérie.</em></h2>
+      <p data-i18n="about.p1">Cool Yumm est un service de traiteur algérois qui réunit la finesse de la cuisine asiatique et la générosité de la table traditionnelle. Chaque plat est préparé avec soin, à partir de produits frais, pour transformer votre repas en un vrai moment de plaisir.</p>
+      <p data-i18n="about.p2">Du plateau de sushis à partager aux ramens fumants, en passant par les woks et les nems dorés, notre carte est pensée pour toutes les envies — un dîner en famille, une soirée entre amis ou une grande occasion.</p>
+      <ul class="about-points">
+        <li><span data-i18n="about.pt1"><b>Livraison à domicile</b> partout à Alger.</span></li>
+        <li><span data-i18n="about.pt2"><b>Préparation à la commande</b> pour une fraîcheur garantie.</span></li>
+        <li><span data-i18n="about.pt3"><b>Boxes à partager</b> et formules traiteur pour vos événements.</span></li>
+        <li><span data-i18n="about.pt4"><b>Partenaire de Velvet World.</b></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="carte">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="carte.eyebrow">La carte</span>
+      <h2 data-i18n="carte.h2">Nos <em>signatures</em></h2>
+      <p data-i18n="carte.p">Une sélection de nos menus et boxes, à découvrir et à commander directement par téléphone ou sur WhatsApp.</p>
+    </div>
+
+    <div class="menu-grid">
+      <article class="menu-card wide reveal">
+        <div class="img-wrap"><img src="images/luxury_boxes.jpg" alt="Luxury Boxes Cool Yumm : Polar, Prestige, Royal, Happy et Magic Box"></div>
+        <div class="card-body">
+          <span class="tag" data-i18n="c1.tag">À partager</span>
+          <h3>Luxury Boxes</h3>
+          <p data-i18n="c1.p">Cinq compositions généreuses pour tous les appétits : Polar Box, Prestige Box, Royal Box, Happy Box et Magic Box — sushis, rolls, nems, woks et ramens réunis dans un seul plateau.</p>
+          <p class="price" data-i18n="c1.price">De 4 900 DA à 11 800 DA</p>
+        </div>
+      </article>
+
+      <article class="menu-card reveal">
+        <div class="img-wrap"><img src="images/sushi_boxes.jpg" alt="Boxes de sushis Cool Yumm Traiteur"></div>
+        <div class="card-body">
+          <span class="tag" data-i18n="c2.tag">Sushis</span>
+          <h3 data-i18n="c2.h3">Boxes de sushis</h3>
+          <p data-i18n="c2.p">Quatre formules de sushis, des classiques California Crevette aux Crispy Poulet, préparées minute et joliment dressées.</p>
+        </div>
+      </article>
+
+      <article class="menu-card reveal">
+        <div class="img-wrap"><img src="images/sushi_menu.jpg" alt="Menu sushis Cool Yumm : Futomaki, Crunchy Roll, Crispy Rolls, California Rolls"></div>
+        <div class="card-body">
+          <span class="tag" data-i18n="c3.tag">Sushis à la pièce</span>
+          <h3>Futomaki &amp; Rolls</h3>
+          <p data-i18n="c3.p">Futomaki, Crunchy Roll, Crispy Rolls et California Rolls : des rouleaux délicatement préparés, à composer selon vos envies.</p>
+        </div>
+      </article>
+
+      <article class="menu-card reveal">
+        <div class="img-wrap"><img src="images/woks_nems.jpg" alt="Woks et nems Cool Yumm Traiteur"></div>
+        <div class="card-body">
+          <span class="tag" data-i18n="c4.tag">Chaud &amp; croustillant</span>
+          <h3>Woks &amp; Nems</h3>
+          <p data-i18n="c4.p">Woks sautés aux légumes et crevettes, nems dorés et croustillants — le duo parfait pour les amateurs de cuisine asiatique.</p>
+          <p class="price" data-i18n="c4.price">Woks dès 600 DA · Nems (3 pcs) dès 350 DA</p>
+        </div>
+      </article>
+
+      <article class="menu-card wide reveal">
+        <div class="img-wrap"><img src="images/ramens_menu.jpg" alt="Menu Ramens Cool Yumm : poulet mariné, végétarien, bœuf, crevettes"></div>
+        <div class="card-body">
+          <span class="tag" data-i18n="c5.tag">Réconfort</span>
+          <h3 data-i18n="c5.h3">Ramens</h3>
+          <p data-i18n="c5.p">Un bouillon chaud et généreux, des pâtes ramens et quatre garnitures au choix : poulet mariné, végétarien, bœuf ou crevettes.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="commander">
+  <div class="wrap order-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="order.eyebrow">Commander</span>
+      <h2 data-i18n="order.h2">Votre commande,<br><em>en un message.</em></h2>
+      <p data-i18n="order.p">Appelez-nous ou écrivez-nous sur WhatsApp pour composer votre repas ou réserver votre plateau traiteur. Nous préparons tout frais et livrons à domicile à Alger.</p>
+      <div class="order-actions">
+        <a href="tel:+213770772341" class="btn btn-gold">☎ 0770 77 23 41</a>
+        <a href="https://wa.me/213770772341?text=Bonjour%20Cool%20Yumm%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener" class="btn btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.3h-.01a9.2 9.2 0 0 1-4.69-1.28l-.34-.2-3.49.91.93-3.4-.22-.35a9.16 9.16 0 0 1-1.4-4.89c0-5.07 4.13-9.2 9.21-9.2a9.14 9.14 0 0 1 6.5 2.7 9.13 9.13 0 0 1 2.7 6.51c0 5.07-4.13 9.2-9.2 9.2zm7.83-17.03A11.1 11.1 0 0 0 12.04.5C5.9.5.9 5.5.9 11.64c0 1.96.51 3.88 1.49 5.57L.8 23.5l6.44-1.69a11.13 11.13 0 0 0 4.8 1.09h.01c6.14 0 11.14-5 11.14-11.14 0-2.98-1.16-5.78-3.27-7.89z"/></svg>
+          <span data-i18n="order.wa">WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/coolyumm" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="order.ig">Voir l'Instagram</a>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <span class="eyebrow" data-i18n="order.info">Informations</span>
+      <div class="contact-row"><span data-i18n="order.r1">Téléphone</span><strong><a href="tel:+213770772341">0770 77 23 41</a></strong></div>
+      <div class="contact-row"><span data-i18n="order.r2">WhatsApp</span><strong><a href="https://wa.me/213770772341" target="_blank" rel="noopener">0770 77 23 41</a></strong></div>
+      <div class="contact-row"><span data-i18n="order.r3">Zone</span><strong data-i18n="order.r3v">Alger · livraison à domicile</strong></div>
+      <div class="contact-row"><span data-i18n="order.r4">Spécialités</span><strong data-i18n="order.r4v">Sushis, ramens, woks, nems</strong></div>
+      <div class="contact-row"><span data-i18n="order.r5">Instagram</span><strong><a href="https://www.instagram.com/coolyumm" target="_blank" rel="noopener">@coolyumm</a></strong></div>
+      <div class="contact-row"><span data-i18n="order.r6">Partenaire</span><strong>Velvet World</strong></div>
+      <div class="contact-row"><span data-i18n="order.r7">Horaires</span><strong data-i18n="order.r7v">À confirmer — appelez-nous</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="orderform" id="commander-en-ligne">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="form.eyebrow">Commande en ligne</span>
+      <h2 data-i18n="form.h2">Composez votre <em>commande</em></h2>
+      <p data-i18n="form.p">Remplissez le formulaire : votre commande est préparée en message WhatsApp, prêt à envoyer. Nous vous répondons pour confirmer et organiser la livraison.</p>
+    </div>
+
+    <form class="oform reveal" id="orderForm" novalidate>
+      <div class="oform-grid">
+        <label class="field">
+          <span data-i18n="form.name">Nom</span>
+          <input type="text" name="name" required data-i18n-ph="form.namePh" placeholder="Votre nom">
+        </label>
+        <label class="field">
+          <span data-i18n="form.phone">Téléphone</span>
+          <input type="tel" name="phone" required data-i18n-ph="form.phonePh" placeholder="0X XX XX XX XX">
+        </label>
+      </div>
+
+      <fieldset>
+        <legend data-i18n="form.dishes">Vos envies</legend>
+        <div>
+          <label class="chk"><input type="checkbox" name="dish" value="Ramens"><span data-i18n="c5.h3">Ramens</span></label>
+          <label class="chk"><input type="checkbox" name="dish" value="Luxury Boxes"><span>Luxury Boxes</span></label>
+          <label class="chk"><input type="checkbox" name="dish" value="Boxes de sushis"><span data-i18n="c2.h3">Boxes de sushis</span></label>
+          <label class="chk"><input type="checkbox" name="dish" value="Futomaki & Rolls"><span>Futomaki &amp; Rolls</span></label>
+          <label class="chk"><input type="checkbox" name="dish" value="Woks & Nems"><span>Woks &amp; Nems</span></label>
+        </div>
+        <div class="oform-row">
+          <label class="field">
+            <span data-i18n="form.qty">Nombre de personnes</span>
+            <select name="qty">
+              <option value="1" data-i18n="form.q1">1 personne</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5+">5+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="form.when">Quand</span>
+            <select name="when">
+              <option value="asap" data-i18n="form.w1">Dès que possible</option>
+              <option value="tonight" data-i18n="form.w2">Ce soir</option>
+              <option value="tomorrow" data-i18n="form.w3">Demain</option>
+              <option value="other" data-i18n="form.w4">Autre (préciser)</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="field full" style="margin-top:26px">
+        <span data-i18n="form.order">Votre commande</span>
+        <textarea name="order" rows="4" data-i18n-ph="form.orderPh" placeholder="Écrivez ce que vous souhaitez commander : plats, quantités, précisions…"></textarea>
+      </label>
+
+      <div class="oform-grid" style="margin-top:26px">
+        <label class="field">
+          <span data-i18n="form.addr">Adresse de livraison (Alger)</span>
+          <input type="text" name="address" data-i18n-ph="form.addrPh" placeholder="Quartier, rue, immeuble…">
+        </label>
+        <label class="field">
+          <span data-i18n="form.notes">Notes</span>
+          <input type="text" name="notes" data-i18n-ph="form.notesPh" placeholder="Sauce, allergies, précisions…">
+        </label>
+      </div>
+
+      <div class="oform-actions">
+        <button type="submit" class="btn btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.3h-.01a9.2 9.2 0 0 1-4.69-1.28l-.34-.2-3.49.91.93-3.4-.22-.35a9.16 9.16 0 0 1-1.4-4.89c0-5.07 4.13-9.2 9.21-9.2a9.14 9.14 0 0 1 6.5 2.7 9.13 9.13 0 0 1 2.7 6.51c0 5.07-4.13 9.2-9.2 9.2zm7.83-17.03A11.1 11.1 0 0 0 12.04.5C5.9.5.9 5.5.9 11.64c0 1.96.51 3.88 1.49 5.57L.8 23.5l6.44-1.69a11.13 11.13 0 0 0 4.8 1.09h.01c6.14 0 11.14-5 11.14-11.14 0-2.98-1.16-5.78-3.27-7.89z"/></svg>
+          <span data-i18n="form.submit">Envoyer sur WhatsApp</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="copyOrder" data-i18n="form.copy">Copier la commande</button>
+      </div>
+      <p class="form-note" data-i18n="form.note">Ce site n'envoie rien tout seul : votre commande s'ouvre dans WhatsApp et vous l'envoyez vous-même par un simple appui sur « Envoyer ».</p>
+      <p class="form-hint" id="formHint" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand">
+        <span class="brand-mark">CY</span>
+        <span class="brand-name">Cool Yumm<small data-i18n="brand.sub">Traiteur · Alger</small></span>
+      </a>
+      <div class="foot-links">
+        <a href="#maison" data-i18n="nav.about">La maison</a>
+        <a href="#carte" data-i18n="nav.carte">La carte</a>
+        <a href="#commander" data-i18n="nav.order">Commander</a>
+        <a href="#commander-en-ligne" data-i18n="nav.form">Commande en ligne</a>
+        <a href="https://www.instagram.com/coolyumm" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="foot.copy">© 2026 Cool Yumm Traiteur — Tous droits réservés.</span>
+      <span data-i18n="foot.tag">Saveurs d'Asie &amp; Délices d'Algérie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- i18n ---------- */
+  const I18N = {
+    fr: {
+      "brand.sub":"Traiteur · Alger",
+      "nav.about":"La maison","nav.carte":"La carte","nav.order":"Commander","nav.form":"Commande en ligne",
+      "hero.eyebrow":"Traiteur · Cuisine asiatique & traditionnelle",
+      "hero.title":"Un voyage en Asie,<br><em>sans quitter</em> votre table.",
+      "hero.lead":"Sushis délicatement préparés, ramens réconfortants, woks généreux et nems croustillants — livrés à domicile à Alger, avec une touche d'élégance.",
+      "hero.cta1":"Commander maintenant","hero.cta2":"Découvrir la carte",
+      "hero.m1t":"Alger","hero.m1s":"Livraison à domicile",
+      "hero.m2t":"Asie & Algérie","hero.m2s":"Saveurs fusion",
+      "hero.m3t":"Velvet World","hero.m3s":"Partenaire officiel",
+      "hero.badgeT":"Préparé à la commande","hero.badgeS":"Frais, généreux, savoureux",
+      "mq.1":"Sushis","mq.2":"Ramens","mq.3":"Woks","mq.4":"Nems","mq.5":"Plats traditionnels","mq.6":"Luxury Boxes",
+      "about.stamp":"Fait<br>avec<br>passion",
+      "about.eyebrow":"La maison Cool Yumm",
+      "about.h2":"Saveurs d'Asie,<br><em>délices d'Algérie.</em>",
+      "about.p1":"Cool Yumm est un service de traiteur algérois qui réunit la finesse de la cuisine asiatique et la générosité de la table traditionnelle. Chaque plat est préparé avec soin, à partir de produits frais, pour transformer votre repas en un vrai moment de plaisir.",
+      "about.p2":"Du plateau de sushis à partager aux ramens fumants, en passant par les woks et les nems dorés, notre carte est pensée pour toutes les envies — un dîner en famille, une soirée entre amis ou une grande occasion.",
+      "about.pt1":"<b>Livraison à domicile</b> partout à Alger.",
+      "about.pt2":"<b>Préparation à la commande</b> pour une fraîcheur garantie.",
+      "about.pt3":"<b>Boxes à partager</b> et formules traiteur pour vos événements.",
+      "about.pt4":"<b>Partenaire de Velvet World.</b>",
+      "carte.eyebrow":"La carte","carte.h2":"Nos <em>signatures</em>",
+      "carte.p":"Une sélection de nos menus et boxes, à découvrir et à commander directement par téléphone ou sur WhatsApp.",
+      "c1.tag":"À partager","c1.p":"Cinq compositions généreuses pour tous les appétits : Polar Box, Prestige Box, Royal Box, Happy Box et Magic Box — sushis, rolls, nems, woks et ramens réunis dans un seul plateau.","c1.price":"De 4 900 DA à 11 800 DA",
+      "c2.tag":"Sushis","c2.h3":"Boxes de sushis","c2.p":"Quatre formules de sushis, des classiques California Crevette aux Crispy Poulet, préparées minute et joliment dressées.",
+      "c3.tag":"Sushis à la pièce","c3.p":"Futomaki, Crunchy Roll, Crispy Rolls et California Rolls : des rouleaux délicatement préparés, à composer selon vos envies.",
+      "c4.tag":"Chaud & croustillant","c4.p":"Woks sautés aux légumes et crevettes, nems dorés et croustillants — le duo parfait pour les amateurs de cuisine asiatique.","c4.price":"Woks dès 600 DA · Nems (3 pcs) dès 350 DA",
+      "c5.tag":"Réconfort","c5.h3":"Ramens","c5.p":"Un bouillon chaud et généreux, des pâtes ramens et quatre garnitures au choix : poulet mariné, végétarien, bœuf ou crevettes.",
+      "order.eyebrow":"Commander","order.h2":"Votre commande,<br><em>en un message.</em>",
+      "order.p":"Appelez-nous ou écrivez-nous sur WhatsApp pour composer votre repas ou réserver votre plateau traiteur. Nous préparons tout frais et livrons à domicile à Alger.",
+      "order.wa":"WhatsApp","order.ig":"Voir l'Instagram","order.info":"Informations",
+      "order.r1":"Téléphone","order.r2":"WhatsApp","order.r3":"Zone","order.r3v":"Alger · livraison à domicile",
+      "order.r4":"Spécialités","order.r4v":"Sushis, ramens, woks, nems","order.r5":"Instagram","order.r6":"Partenaire",
+      "order.r7":"Horaires","order.r7v":"À confirmer — appelez-nous",
+      "form.eyebrow":"Commande en ligne","form.h2":"Composez votre <em>commande</em>",
+      "form.p":"Remplissez le formulaire : votre commande est préparée en message WhatsApp, prêt à envoyer. Nous vous répondons pour confirmer et organiser la livraison.",
+      "form.name":"Nom","form.namePh":"Votre nom","form.phone":"Téléphone","form.phonePh":"0X XX XX XX XX",
+      "form.dishes":"Vos envies","form.qty":"Nombre de personnes","form.q1":"1 personne",
+      "form.when":"Quand","form.w1":"Dès que possible","form.w2":"Ce soir","form.w3":"Demain","form.w4":"Autre (préciser)",
+      "form.order":"Votre commande","form.orderPh":"Écrivez ce que vous souhaitez commander : plats, quantités, précisions…",
+      "form.addr":"Adresse de livraison (Alger)","form.addrPh":"Quartier, rue, immeuble…",
+      "form.notes":"Notes","form.notesPh":"Sauce, allergies, précisions…",
+      "form.submit":"Envoyer sur WhatsApp","form.copy":"Copier la commande",
+      "form.note":"Ce site n'envoie rien tout seul : votre commande s'ouvre dans WhatsApp et vous l'envoyez vous-même par un simple appui sur « Envoyer ».",
+      "form.hintWa":"WhatsApp s'ouvre dans un nouvel onglet avec votre commande : appuyez sur Envoyer pour la finaliser.",
+      "form.hintCopy":"Commande copiée — collez-la dans WhatsApp ou par SMS.",
+      "form.err":"Merci d'indiquer votre nom et votre téléphone, et de décrire votre commande ou de cocher au moins un plat.",
+      "form.msgTitle":"Nouvelle commande — Cool Yumm","form.msgOrder":"Commande","form.msgDishes":"Plats","form.msgQty":"Personnes","form.msgWhen":"Quand","form.msgAddr":"Adresse","form.msgNotes":"Notes","form.msgName":"Nom","form.msgPhone":"Téléphone",
+      "foot.copy":"© 2026 Cool Yumm Traiteur — Tous droits réservés.","foot.tag":"Saveurs d'Asie & Délices d'Algérie"
+    },
+    en: {
+      "brand.sub":"Caterer · Algiers",
+      "nav.about":"About","nav.carte":"Menu","nav.order":"Order","nav.form":"Order online",
+      "hero.eyebrow":"Caterer · Asian & traditional cuisine",
+      "hero.title":"A journey through Asia,<br><em>without leaving</em> your table.",
+      "hero.lead":"Delicately prepared sushi, comforting ramen, generous woks and crispy nems — delivered to your door in Algiers, with a touch of elegance.",
+      "hero.cta1":"Order now","hero.cta2":"Explore the menu",
+      "hero.m1t":"Algiers","hero.m1s":"Home delivery",
+      "hero.m2t":"Asia & Algeria","hero.m2s":"Fusion flavours",
+      "hero.m3t":"Velvet World","hero.m3s":"Official partner",
+      "hero.badgeT":"Made to order","hero.badgeS":"Fresh, generous, tasty",
+      "mq.1":"Sushi","mq.2":"Ramen","mq.3":"Woks","mq.4":"Nems","mq.5":"Traditional dishes","mq.6":"Luxury Boxes",
+      "about.stamp":"Made<br>with<br>passion",
+      "about.eyebrow":"The Cool Yumm house",
+      "about.h2":"Flavours of Asia,<br><em>delights of Algeria.</em>",
+      "about.p1":"Cool Yumm is an Algiers catering service that brings together the finesse of Asian cuisine and the generosity of the traditional table. Every dish is carefully prepared from fresh ingredients, turning your meal into a real moment of pleasure.",
+      "about.p2":"From a sushi platter to share to steaming ramen, plus woks and golden nems, our menu is made for every craving — a family dinner, an evening with friends or a big occasion.",
+      "about.pt1":"<b>Home delivery</b> anywhere in Algiers.",
+      "about.pt2":"<b>Prepared to order</b> for guaranteed freshness.",
+      "about.pt3":"<b>Boxes to share</b> and catering packages for your events.",
+      "about.pt4":"<b>Partner of Velvet World.</b>",
+      "carte.eyebrow":"The menu","carte.h2":"Our <em>signatures</em>",
+      "carte.p":"A selection of our menus and boxes to discover and order directly by phone or on WhatsApp.",
+      "c1.tag":"To share","c1.p":"Five generous compositions for every appetite: Polar Box, Prestige Box, Royal Box, Happy Box and Magic Box — sushi, rolls, nems, woks and ramen all on one platter.","c1.price":"From 4,900 DA to 11,800 DA",
+      "c2.tag":"Sushi","c2.h3":"Sushi boxes","c2.p":"Four sushi formulas, from the classic California Shrimp to Crispy Chicken, made to order and beautifully presented.",
+      "c3.tag":"Sushi by the piece","c3.p":"Futomaki, Crunchy Roll, Crispy Rolls and California Rolls: delicately prepared rolls, to build as you like.",
+      "c4.tag":"Hot & crispy","c4.p":"Woks sautéed with vegetables and shrimp, golden crispy nems — the perfect duo for Asian food lovers.","c4.price":"Woks from 600 DA · Nems (3 pcs) from 350 DA",
+      "c5.tag":"Comfort","c5.h3":"Ramens","c5.p":"A hot, generous broth, ramen noodles and four toppings to choose from: marinated chicken, vegetarian, beef or shrimp.",
+      "order.eyebrow":"Order","order.h2":"Your order,<br><em>in one message.</em>",
+      "order.p":"Call us or message us on WhatsApp to build your meal or book your catering platter. We prepare everything fresh and deliver to your door in Algiers.",
+      "order.wa":"WhatsApp","order.ig":"See Instagram","order.info":"Information",
+      "order.r1":"Phone","order.r2":"WhatsApp","order.r3":"Area","order.r3v":"Algiers · home delivery",
+      "order.r4":"Specialities","order.r4v":"Sushi, ramen, woks, nems","order.r5":"Instagram","order.r6":"Partner",
+      "order.r7":"Hours","order.r7v":"To be confirmed — call us",
+      "form.eyebrow":"Order online","form.h2":"Build your <em>order</em>",
+      "form.p":"Fill in the form: your order is prepared as a WhatsApp message, ready to send. We reply to confirm and arrange delivery.",
+      "form.name":"Name","form.namePh":"Your name","form.phone":"Phone","form.phonePh":"0X XX XX XX XX",
+      "form.dishes":"What you'd like","form.qty":"Number of people","form.q1":"1 person",
+      "form.when":"When","form.w1":"As soon as possible","form.w2":"Tonight","form.w3":"Tomorrow","form.w4":"Other (specify)",
+      "form.order":"Your order","form.orderPh":"Write what you would like to order: dishes, quantities, details…",
+      "form.addr":"Delivery address (Algiers)","form.addrPh":"Area, street, building…",
+      "form.notes":"Notes","form.notesPh":"Sauce, allergies, details…",
+      "form.submit":"Send on WhatsApp","form.copy":"Copy the order",
+      "form.note":"This site sends nothing by itself: your order opens in WhatsApp and you send it yourself with one tap on Send.",
+      "form.hintWa":"WhatsApp is opening in a new tab with your order: press Send to finalise it.",
+      "form.hintCopy":"Order copied — paste it into WhatsApp or an SMS.",
+      "form.err":"Please enter your name and phone number, and describe your order or tick at least one dish.",
+      "form.msgTitle":"New order — Cool Yumm","form.msgOrder":"Order","form.msgDishes":"Dishes","form.msgQty":"People","form.msgWhen":"When","form.msgAddr":"Address","form.msgNotes":"Notes","form.msgName":"Name","form.msgPhone":"Phone",
+      "foot.copy":"© 2026 Cool Yumm Traiteur — All rights reserved.","foot.tag":"Flavours of Asia & Delights of Algeria"
+    },
+    ar: {
+      "brand.sub":"تموين · الجزائر العاصمة",
+      "nav.about":"من نحن","nav.carte":"القائمة","nav.order":"اطلب الآن","nav.form":"الطلب عبر الإنترنت",
+      "hero.eyebrow":"تموين · مطبخ آسيوي وتقليدي",
+      "hero.title":"رحلة إلى آسيا،<br><em>دون مغادرة</em> طاولتكم.",
+      "hero.lead":"سوشي يُحضّر بعناية، رامن دافئ، ووك سخي ونيم مقرمش — يُوصّل إلى منزلكم في الجزائر العاصمة بلمسة من الأناقة.",
+      "hero.cta1":"اطلبوا الآن","hero.cta2":"اكتشفوا القائمة",
+      "hero.m1t":"الجزائر العاصمة","hero.m1s":"توصيل إلى المنزل",
+      "hero.m2t":"آسيا والجزائر","hero.m2s":"نكهات مدمجة",
+      "hero.m3t":"Velvet World","hero.m3s":"شريك رسمي",
+      "hero.badgeT":"يُحضّر عند الطلب","hero.badgeS":"طازج، سخي، لذيذ",
+      "mq.1":"سوشي","mq.2":"رامن","mq.3":"ووك","mq.4":"نيم","mq.5":"أطباق تقليدية","mq.6":"Luxury Boxes",
+      "about.stamp":"يُصنع<br>بحب",
+      "about.eyebrow":"بيت Cool Yumm",
+      "about.h2":"نكهات آسيا،<br><em>ولذائذ الجزائر.</em>",
+      "about.p1":"Cool Yumm خدمة تموين جزائرية تجمع بين رقّة المطبخ الآسيوي وكرم المائدة التقليدية. يُحضّر كل طبق بعناية من مكوّنات طازجة، لتحويل وجبتكم إلى لحظة متعة حقيقية.",
+      "about.p2":"من صينية السوشي المشتركة إلى الرامن المتصاعد البخار، مروراً بالووك والنيم الذهبي، صُمّمت قائمتنا لكل الأذواق — عشاء عائلي، سهرة مع الأصدقاء أو مناسبة كبيرة.",
+      "about.pt1":"<b>توصيل إلى المنزل</b> في كل أنحاء الجزائر العاصمة.",
+      "about.pt2":"<b>يُحضّر عند الطلب</b> لضمان الطزاجة.",
+      "about.pt3":"<b>بوكسات للمشاركة</b> وصيغ تموين لمناسباتكم.",
+      "about.pt4":"<b>شريك Velvet World.</b>",
+      "carte.eyebrow":"القائمة","carte.h2":"<em>توقيعاتنا</em>",
+      "carte.p":"مجموعة مختارة من قوائمنا وبوكساتنا، للاكتشاف والطلب مباشرة عبر الهاتف أو واتساب.",
+      "c1.tag":"للمشاركة","c1.p":"خمس تركيبات سخية لكل الأذواق: Polar Box وPrestige Box وRoyal Box وHappy Box وMagic Box — سوشي وروولز ونيم وووك ورامن في صينية واحدة.","c1.price":"من 4 900 دج إلى 11 800 دج",
+      "c2.tag":"سوشي","c2.h3":"بوكسات السوشي","c2.p":"أربع صيغ من السوشي، من California Crevette الكلاسيكية إلى Crispy Poulet، تُحضّر في الحين وتُقدّم بأناقة.",
+      "c3.tag":"سوشي بالقطعة","c3.p":"Futomaki وCrunchy Roll وCrispy Rolls وCalifornia Rolls: رولز محضّرة بعناية، تُكوّنونها حسب رغبتكم.",
+      "c4.tag":"حار ومقرمش","c4.p":"ووك مقلوب بالخضر والروبيان، ونيم ذهبي مقرمش — الثنائي الأمثل لعشّاق المطبخ الآسيوي.","c4.price":"الووك من 600 دج · النيم (3 قطع) من 350 دج",
+      "c5.tag":"دفء","c5.h3":"رامن","c5.p":"مرق ساخن وسخي، عجينة رامن وأربع إضافات على الاختيار: دجاج متبّل، نباتي، لحم بقري أو روبيان.",
+      "order.eyebrow":"اطلبوا","order.h2":"طلبكم،<br><em>في رسالة واحدة.</em>",
+      "order.p":"اتصلوا بنا أو راسلونا على واتساب لتكوين وجبتكم أو حجز صينية التموين. نحضّر كل شيء طازجاً ونوصّل إلى منزلكم في الجزائر العاصمة.",
+      "order.wa":"واتساب","order.ig":"إنستغرام","order.info":"معلومات",
+      "order.r1":"الهاتف","order.r2":"واتساب","order.r3":"المنطقة","order.r3v":"الجزائر العاصمة · توصيل إلى المنزل",
+      "order.r4":"التخصصات","order.r4v":"سوشي، رامن، ووك، نيم","order.r5":"إنستغرام","order.r6":"الشريك",
+      "order.r7":"أوقات العمل","order.r7v":"قيد التأكيد — اتصلوا بنا",
+      "form.eyebrow":"الطلب عبر الإنترنت","form.h2":"كوّنوا <em>طلبكم</em>",
+      "form.p":"املؤوا الاستمارة: يُجهّز طلبكم في رسالة واتساب جاهزة للإرسال. نردّ عليكم للتأكيد وتنظيم التوصيل.",
+      "form.name":"الاسم","form.namePh":"اسمكم","form.phone":"الهاتف","form.phonePh":"0X XX XX XX XX",
+      "form.dishes":"ماذا ترغبون","form.qty":"عدد الأشخاص","form.q1":"شخص واحد",
+      "form.when":"متى","form.w1":"في أقرب وقت","form.w2":"هذا المساء","form.w3":"غداً","form.w4":"وقت آخر (يُذكر)",
+      "form.order":"طلبكم","form.orderPh":"اكتبوا ما ترغبون في طلبه: الأطباق، الكميات، التفاصيل…",
+      "form.addr":"عنوان التوصيل (الجزائر العاصمة)","form.addrPh":"الحي، الشارع، العمارة…",
+      "form.notes":"ملاحظات","form.notesPh":"الصلصة، الحساسية، تفاصيل…",
+      "form.submit":"أرسل عبر واتساب","form.copy":"نسخ الطلب",
+      "form.note":"هذا الموقع لا يرسل شيئاً من تلقاء نفسه: يُفتح طلبكم في واتساب، وترسلونه بأنفسكم بضغطة واحدة على «إرسال».",
+      "form.hintWa":"يُفتح واتساب في تبويب جديد مع طلبكم: اضغطوا على «إرسال» لتأكيده.",
+      "form.hintCopy":"تم نسخ الطلب — الصقوه في واتساب أو في رسالة نصية.",
+      "form.err":"يرجى إدخال الاسم ورقم الهاتف وكتابة طلبكم أو اختيار طبق واحد على الأقل.",
+      "form.msgTitle":"طلب جديد — Cool Yumm","form.msgOrder":"الطلب","form.msgDishes":"الأطباق","form.msgQty":"عدد الأشخاص","form.msgWhen":"متى","form.msgAddr":"العنوان","form.msgNotes":"ملاحظات","form.msgName":"الاسم","form.msgPhone":"الهاتف",
+      "foot.copy":"© 2026 Cool Yumm Traiteur — جميع الحقوق محفوظة.","foot.tag":"نكهات آسيا ولذائذ الجزائر"
+    }
+  };
+
+  const META = {
+    fr: {title:"Cool Yumm Traiteur — Saveurs d'Asie & Délices d'Algérie | Livraison à Alger", desc:"Cool Yumm Traiteur : sushis, ramens, woks, nems et plats traditionnels, préparés avec soin et livrés à domicile à Alger. Commandez au 0770 77 23 41 ou sur WhatsApp."},
+    en: {title:"Cool Yumm Traiteur — Flavours of Asia, Delights of Algiers | Home Delivery", desc:"Cool Yumm Traiteur: sushi, ramen, woks, nems and traditional dishes, freshly prepared and delivered in Algiers. Order at 0770 77 23 41 or on WhatsApp."},
+    ar: {title:"Cool Yumm Traiteur — نكهات آسيا ولذائذ الجزائر | توصيل إلى المنزل", desc:"Cool Yumm Traiteur: سوشي، رامن، ووك، نيم وأطباق تقليدية، تُحضّر بعناية وتُوصّل إلى المنزل في الجزائر العاصمة. اطلبوا على 0770 77 23 41 أو واتساب."}
+  };
+
+  let currentLang = 'fr';
+  try { currentLang = localStorage.getItem('cy-lang') || 'fr'; } catch(e) {}
+  if (!I18N[currentLang]) currentLang = 'fr';
+
+  function t(key){
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || '';
+  }
+
+  function applyLang(lang){
+    if (!I18N[lang]) lang = 'fr';
+    currentLang = lang;
+    const isAr = lang === 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.title = META[lang].title;
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META[lang].desc);
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const k = el.getAttribute('data-i18n-ph');
+      if (I18N[lang][k] !== undefined) el.setAttribute('placeholder', I18N[lang][k]);
+    });
+    document.querySelectorAll('.lang-switch button').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('cy-lang', lang); } catch(e) {}
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.addEventListener('click', () => applyLang(b.getAttribute('data-lang')));
+  });
+  applyLang(currentLang);
+
+  /* ---------- nav ---------- */
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- order form -> WhatsApp message ---------- */
+  const WA_NUMBER = '213770772341';
+  const form = document.getElementById('orderForm');
+  const hint = document.getElementById('formHint');
+
+  function buildOrderText(){
+    const fd = new FormData(form);
+    const name = (fd.get('name') || '').toString().trim();
+    const phone = (fd.get('phone') || '').toString().trim();
+    const dishes = fd.getAll('dish');
+    const qty = (fd.get('qty') || '').toString();
+    const whenSel = form.querySelector('select[name="when"]');
+    const whenText = whenSel && whenSel.selectedIndex >= 0 ? whenSel.options[whenSel.selectedIndex].textContent : '';
+    const orderText = (fd.get('order') || '').toString().trim();
+    const addr = (fd.get('address') || '').toString().trim();
+    const notes = (fd.get('notes') || '').toString().trim();
+    const lines = [t('form.msgTitle')];
+    lines.push(t('form.msgName') + ': ' + name);
+    lines.push(t('form.msgPhone') + ': ' + phone);
+    if (orderText) lines.push(t('form.msgOrder') + ': ' + orderText);
+    if (dishes.length) lines.push(t('form.msgDishes') + ': ' + dishes.join(', '));
+    lines.push(t('form.msgQty') + ': ' + (qty === '1' ? t('form.q1') : qty));
+    lines.push(t('form.msgWhen') + ': ' + whenText);
+    if (addr) lines.push(t('form.msgAddr') + ': ' + addr);
+    if (notes) lines.push(t('form.msgNotes') + ': ' + notes);
+    return lines.join('\n');
+  }
+
+  function showHint(msg){
+    hint.textContent = msg;
+    hint.classList.add('show');
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = (fd.get('name') || '').toString().trim();
+    const phone = (fd.get('phone') || '').toString().trim();
+    const dishes = fd.getAll('dish');
+    const orderText = (fd.get('order') || '').toString().trim();
+    if (!name || !phone || (dishes.length === 0 && !orderText)){
+      showHint(t('form.err'));
+      return;
+    }
+    const text = buildOrderText();
+    const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    showHint(t('form.hintWa'));
+    window.open(url, '_blank', 'noopener');
+  });
+
+  document.getElementById('copyOrder').addEventListener('click', async () => {
+    const fd = new FormData(form);
+    const dishes = fd.getAll('dish');
+    const orderText = (fd.get('order') || '').toString().trim();
+    if (dishes.length === 0 && !orderText){
+      showHint(t('form.err'));
+      return;
+    }
+    const text = buildOrderText();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch(err) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e2) {}
+      document.body.removeChild(ta);
+    }
+    showHint(t('form.hintCopy'));
+  });
+</script>
+</body>
+</html>
